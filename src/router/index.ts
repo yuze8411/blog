@@ -1,5 +1,6 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import { getCurrentUser, isOwner } from '@/api/auth'
+import { recordSiteVisit } from '@/api/siteVisits'
 
 // 后台二级页面暂时共用一个占位组件，后续逐个替换成具体页面
 const AdminPlaceholder = () => import('@/views/admin/AdminPlaceholder.vue')
@@ -74,25 +75,25 @@ const router = createRouter({
         {
           path: 'dashboard',
           name: 'adminDashboard',
-          component: AdminPlaceholder,
+          component: () => import('@/views/admin/AdminDashboard.vue'),
           meta: { title: '后台首页' },
         },
         {
           path: 'data/visits',
           name: 'adminDataVisits',
-          component: AdminPlaceholder,
+          component: () => import('@/views/admin/data/AdminVisitsData.vue'),
           meta: { title: '访问统计' },
         },
         {
           path: 'data/articles',
           name: 'adminDataArticles',
-          component: AdminPlaceholder,
+          component: () => import('@/views/admin/data/AdminArticlesData.vue'),
           meta: { title: '文章数据' },
         },
         {
           path: 'data/comments',
           name: 'adminDataComments',
-          component: AdminPlaceholder,
+          component: () => import('@/views/admin/data/AdminCommentsData.vue'),
           meta: { title: '评论数据' },
         },
         {
@@ -202,6 +203,14 @@ router.beforeEach(async (to, _from, next) => {
 
   // 3. 登录页未登录、后台已登录 → 放行
   next()
+})
+
+// 公开页面访问计数：后台、登录页和失败跳转都不计入，写入失败时静默处理
+router.afterEach((to, _from, failure) => {
+  if (failure || to.path.startsWith('/admin') || to.name === 'login' || to.name === 'notFound') {
+    return
+  }
+  void recordSiteVisit()
 })
 
 export default router

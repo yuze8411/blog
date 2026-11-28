@@ -1,17 +1,17 @@
 <template>
-  <div
-    ref="chartRef"
-    class="h-full w-full"
-    role="img"
-    :aria-label="ariaLabel"
-  />
+  <div ref="chartRef" class="h-full w-full" role="img" :aria-label="ariaLabel" />
 </template>
 
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import * as echarts from 'echarts/core'
 import { LineChart, PieChart } from 'echarts/charts'
-import { GridComponent, MarkPointComponent, TooltipComponent } from 'echarts/components'
+import {
+  GridComponent,
+  LegendComponent,
+  MarkPointComponent,
+  TooltipComponent,
+} from 'echarts/components'
 import { CanvasRenderer } from 'echarts/renderers'
 import type { EChartsCoreOption, EChartsType } from 'echarts/core'
 
@@ -20,6 +20,7 @@ echarts.use([
   PieChart,
   LineChart,
   GridComponent,
+  LegendComponent,
   TooltipComponent,
   MarkPointComponent,
   CanvasRenderer,
