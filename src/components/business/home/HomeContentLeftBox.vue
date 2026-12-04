@@ -12,10 +12,15 @@
     @keydown.space.prevent="openArticle"
   >
     <div
-      class="w-full h-full absolute rounded-[10px] z-0"
+      class="w-full h-full absolute rounded-[10px] z-0 overflow-hidden"
       style="filter: blur(2.5rem) brightness(0.6)"
     >
-      <img :src="article.coverSrc" :alt="article.title" @error="handleCoverError" />
+      <img
+        :src="article.coverSrc"
+        :alt="article.title"
+        @error="handleCoverError"
+        class="w-full h-full"
+      />
     </div>
     <div class="w-[0px] lg:w-[40%] h-full relative z-1">
       <img
@@ -77,10 +82,15 @@
     @keydown.space.prevent="openArticle"
   >
     <div
-      class="w-full h-full absolute rounded-[10px] z-0"
+      class="w-full h-full absolute rounded-[10px] z-0 overflow-hidden"
       style="filter: blur(2.5rem) brightness(0.6)"
     >
-      <img :src="article.coverSrc" :alt="article.title" @error="handleCoverError" />
+      <img
+        :src="article.coverSrc"
+        :alt="article.title"
+        @error="handleCoverError"
+        class="w-full h-full"
+      />
     </div>
     <div class="w-[60%] h-full overflow-hidden p-5 relative z-1 px-7">
       <h2
